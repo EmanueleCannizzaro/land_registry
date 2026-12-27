@@ -11,4 +11,5 @@ jobs:
     permissions:
       contents: read
       id-token: write
+      actions: read
     secrets: inherit
