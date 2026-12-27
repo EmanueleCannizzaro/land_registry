@@ -967,6 +967,7 @@ if _AUTH_AVAILABLE:
     if app_settings.debug:
         _panel_csp_connect = [f"http://{_panel_origin}", f"ws://{_panel_origin}"]
         _panel_csp_script = [f"http://{_panel_origin}"]
+    from land_registry.cookie_consent_store import cookie_consent_store
     setup_auth(
         app,
         config=AuthConfig(**_auth_config_kwargs),
@@ -989,6 +990,7 @@ if _AUTH_AVAILABLE:
             ],
             "script-src": _panel_csp_script,
         },
+        consent_store=cookie_consent_store,
     )
     # AUTH_MODE=clerk_and_local: accept either a Clerk session or a local
     # password (get_current_user tries Clerk first, then falls back to the
